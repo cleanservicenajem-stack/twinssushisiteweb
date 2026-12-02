@@ -368,7 +368,7 @@ header('Cache-Control: public, max-age=120');
 <footer class="foot2"><div class="wrap">
 <img class="f-logo" src="assets/img/logo-creme-240.webp" alt="Twins Sushi" width="120" height="110" loading="lazy">
 <p class="f-slogan">« Jamais l’un sans l’autre »</p>
-<div class="links"><a href="#carte">La carte</a><a href="#commander">Commander</a><a href="#infos">Infos pratiques</a><a href="#y-aller" data-y-aller>Y aller</a><a href="/livraison">Livraison</a><a href="assets/carte/carte-twins-sushi-smartphone.pdf" target="_blank" rel="noopener">Carte (téléphone)</a><a href="assets/carte/carte-twins-sushi.pdf" target="_blank" rel="noopener">Grande carte (PDF)</a><?= implode('', $social) ?></div>
+<div class="links"><a href="#carte">La carte</a><a href="#commander">Commander</a><a href="#infos">Infos pratiques</a><a href="#y-aller" data-y-aller>Y aller</a><a href="/livraison">Livraison</a><a href="/entreprises">Entreprises</a><a href="assets/carte/carte-twins-sushi-smartphone.pdf" target="_blank" rel="noopener">Carte (téléphone)</a><a href="assets/carte/carte-twins-sushi.pdf" target="_blank" rel="noopener">Grande carte (PDF)</a><?= implode('', $social) ?></div>
 <p class="f-small"><?= h($S['rue']) ?> · <?= h($S['quartier']) ?> · <?= h($S['ville']) ?> · <a href="<?= h($waOrder) ?>" target="_blank" rel="noopener">WhatsApp <?= h($S['wa_affiche']) ?></a></p>
 <p class="f-small">Prix en dirhams TTC. © <?= date('Y') ?> Twins Sushi</p>
 </div></footer>

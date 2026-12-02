@@ -19,5 +19,6 @@
 ## Pages
 - [Accueil et carte complète, avec commande en ligne vers WhatsApp](https://www.twinssushi.com/)
 - [Livraison de sushis à Casablanca : quartiers, horaires, comment commander](https://www.twinssushi.com/livraison)
+- [Box et plateaux sushi pour entreprises et événements : formules, prix dégressifs dès 5 personnes, conditions](https://www.twinssushi.com/entreprises)
 - [Carte en PDF, format téléphone](https://www.twinssushi.com/assets/carte/carte-twins-sushi-smartphone.pdf)
 - [Grande carte en PDF](https://www.twinssushi.com/assets/carte/carte-twins-sushi.pdf)
