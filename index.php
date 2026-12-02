@@ -162,6 +162,38 @@ $all = [];
 foreach ($cats as $c) foreach ($c['items'] as $i) { $p = min_price($i); if ($p !== null) $all[] = $p; }
 if ($all) $ld['priceRange'] = min($all) . ' – ' . max($all) . ' MAD';
 
+/* Questions fréquentes (plan « être cité par les IA », 2 décembre 2026).
+   Uniquement des informations déjà validées : adresse, horaires et prix (base), quartiers (Houssam, 26 nov. 2026),
+   livraison et à emporter uniquement (CLAUDE.md), plateformes (liens de l'admin), textes déjà publiés sur le site. */
+$nbVeggie = 0;
+foreach ($cats as $c) foreach ($c['items'] as $i) if ($i['badge'] === 'vege') $nbVeggie++;
+$horTxt = implode(' ; ', array_map(fn($hh) => $hh['label'] . ' : ' . $hh['text'], $S['horaires']));
+$apps = [];
+foreach (['Glovo' => 'glovo', 'Yassir' => 'yassir', 'Kool' => 'kool'] as $nom => $cle) if (!empty($S[$cle])) $apps[] = $nom;
+$faq = [
+    ['Où commander des sushis à Maârif, Casablanca ?',
+     'Chez Twins Sushi, ' . $S['rue'] . ', ' . $S['quartier'] . ', ' . $S['ville'] . '. Commandez sur WhatsApp au ' . $S['wa_affiche'] . ' ou composez votre commande sur la carte de www.twinssushi.com'
+     . ($apps ? ' ; nous sommes aussi sur ' . implode(', ', $apps) . '.' : '.')],
+    ['Dans quels quartiers de Casablanca livrez-vous ?',
+     'Nous livrons dans ' . count($zones) . ' quartiers : ' . implode(', ', $zones) . '.'],
+    ['Quels sont vos horaires ?', $horTxt . '. Livraison et à emporter, 7j/7.'],
+    ['Comment commander sur WhatsApp ?',
+     'Ajoutez vos plats avec le bouton + sur la carte du site, puis « Envoyer sur WhatsApp » : on reçoit la liste complète, prête à préparer. Vous pouvez aussi nous écrire directement au ' . $S['wa_affiche'] . '. Nous confirmons l’heure, la livraison ou le retrait.'],
+    ['Peut-on venir chercher sa commande ?',
+     'Oui, à emporter, au même prix : à récupérer directement à la cuisine, ' . $S['rue'] . ', ' . $S['quartier'] . '. Prévenez-nous sur WhatsApp ou par téléphone, c’est prêt à votre arrivée.'],
+    ['Peut-on manger sur place ?',
+     'Non : Twins Sushi fait uniquement de la livraison et de la vente à emporter.'],
+    ['Que sont les rolls Pink, Tamago et Neige ?',
+     'Ce sont nos Twins Street Rolls : le Pink est roulé dans une fine tranche de blanc de dinde fumé, le Tamago dans une omelette japonaise, et le Neige est un maki inversé, le riz à l’extérieur.'],
+    ['Que propose la carte ?',
+     'Makis, california, rolls Tamago, Pink et Neige, sushis, chirashi, poke, bentos, plats chauds, box et menus'
+     . ($minP !== null ? ', dès ' . (int)$minP . ' dirhams' : '') . '. La carte complète est sur le site et en PDF.'],
+] ;
+if ($nbVeggie > 0) $faq[] = ['Avez-vous des plats végétariens ?', 'Oui : ' . $nbVeggie . ' plats portent la pastille Veggie sur la carte.'];
+$faq[] = ['Et les allergies ?', 'Précisez-le à la commande. Allergènes sur demande : poisson, crustacés, gluten, sésame, lait, œuf, soja.'];
+$ldFaq = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(fn($q) => [
+    '@type' => 'Question', 'name' => $q[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $q[1]]], $faq)];
+
 $maps = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode('Twins Sushi ' . $S['rue'] . ' ' . $S['ville']);
 $waOrder = 'https://wa.me/' . $S['wa'] . '?text=' . rawurlencode('Bonjour Twins Sushi, je souhaite passer une commande.');
 $desc = "Twins Sushi, sushis et cuisine asiatique à Maârif, Casablanca. Rolls Tamago, Pink et Neige, makis, california, chirashi, poke, bentos et box. Livraison et à emporter, 7j/7.";
@@ -202,6 +234,7 @@ header('Cache-Control: public, max-age=120');
 <link rel="stylesheet" href="<?= $v('assets/site.css') ?>">
 <link rel="preload" as="image" href="assets/beaute/okinawa-naturel.webp" fetchpriority="high">
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
+<script type="application/ld+json"><?= json_encode($ldFaq, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
 </head>
 <body>
 <a class="skip" href="#carte">Aller à la carte</a>
@@ -318,6 +351,10 @@ header('Cache-Control: public, max-age=120');
 <p class="small">Allergies ou intolérances ? Précisez-le à la commande. Allergènes sur demande : poisson, crustacés, gluten, sésame, lait, œuf, soja.</p></div>
 </div>
 <div class="map" data-src="https://www.google.com/maps?q=<?= rawurlencode($S['rue'] . ' ' . $S['ville']) ?>&amp;output=embed"><button type="button" class="btn btn-ligne map-load"><?= $ICON['pin'] ?>Afficher le plan</button></div>
+</div></section>
+<section class="sec faq" id="faq" aria-labelledby="h-faq"><div class="wrap">
+<h2 id="h-faq">Questions fréquentes</h2>
+<div class="faq-liste"><?php foreach ($faq as [$q, $r]): ?><details><summary><?= h($q) ?></summary><p><?= h($r) ?></p></details><?php endforeach; ?></div>
 </div></section>
 <section class="sec zones" id="livraison" aria-labelledby="h-zones"><div class="wrap">
 <h2 id="h-zones">Sushis à Maârif, livrés dans Casablanca</h2>
