@@ -132,10 +132,8 @@ foreach ($cats as $k => $c) {
     ], $c['items'])];
 }
 
-/* Quartiers livrés : liste confirmée par Houssam le 26 novembre 2026 */
-$zones = ['Maârif', 'Maârif Extension', 'Gauthier', 'Racine', 'Bourgogne', 'Palmier', 'Mers Sultan', 'Belvédère', 'Les Hôpitaux',
-          'Derb Ghallef', 'Oasis', 'Beauséjour', 'Anfa', 'CIL', 'Hay Hassani', 'Centre-ville', 'Quartier des Habous', 'Val Fleuri',
-          'Polo', 'Californie', 'Les Princesses'];
+/* Quartiers livrés : liste confirmée par Houssam le 26 novembre 2026 (inc/zones.php) */
+$zones = require __DIR__ . '/inc/zones.php';
 
 /* Données structurées Google (Restaurant + carte) */
 $daymap = ['0' => 'Sunday', '1' => 'Monday', '2' => 'Tuesday', '3' => 'Wednesday', '4' => 'Thursday', '5' => 'Friday', '6' => 'Saturday'];
@@ -222,8 +220,7 @@ header('Cache-Control: public, max-age=120');
 <img class="h3-photo h3-cadre" src="assets/beaute/okinawa-naturel.webp" alt="Okinawa Anguille : saumon, cheese, anguille" width="1200" height="1089" fetchpriority="high">
 <div class="h3-kanji" aria-hidden="true" lang="ja">双子</div>
 <div class="wrap h3-in"><div class="h3-txt">
-<span class="kicker">Sushis &amp; cuisine asiatique · <?= h($S['quartier']) ?>, <?= h($S['ville']) ?></span>
-<h1 class="display">« Jamais l’un<br><em>sans l’autre</em> »</h1>
+<h1 class="display h1-kw"><span class="kicker">Sushis &amp; cuisine asiatique · <?= h($S['quartier']) ?>, <?= h($S['ville']) ?></span>« Jamais l’un<br><em>sans l’autre</em> »</h1>
 <p class="sub">Makis, california, rolls Tamago, Pink et Neige, chirashi, poke et bentos préparés chaque jour dans notre cuisine du <?= h($S['rue']) ?>. Livraison et à emporter, 7j/7.</p>
 <div class="ctas"><a class="btn btn-plein" href="#carte">Voir la carte</a><a class="btn btn-ligne" href="<?= h($waOrder) ?>" target="_blank" rel="noopener"><?= $ICON['wa'] ?>Commander sur WhatsApp</a></div>
 <div class="h2-meta"><span class="openst" hidden></span><a class="dl-link" href="assets/carte/carte-twins-sushi-smartphone.pdf" target="_blank" rel="noopener" type="application/pdf">Carte PDF (téléphone)</a><a class="dl-link dl-2" href="assets/carte/carte-twins-sushi.pdf" target="_blank" rel="noopener" type="application/pdf">Grande carte PDF</a></div>
@@ -326,13 +323,14 @@ header('Cache-Control: public, max-age=120');
 <p>Twins Sushi prépare chaque jour des sushis et de la cuisine asiatique au <?= h($S['rue']) ?>, à Maârif : makis, california, rolls Tamago, Pink et Neige, chirashi, poke et bentos. Livraison et à emporter, 7j/7. Commandez sur WhatsApp ou directement depuis la carte du site.</p>
 <h3>Quartiers livrés</h3>
 <ul class="zones-liste"><?php foreach ($zones as $z): ?><li><?= h($z) ?></li><?php endforeach; ?></ul>
+<p class="zones-plus"><a href="/livraison">Tout savoir sur la livraison</a></p>
 </div></section>
 </main>
 
 <footer class="foot2"><div class="wrap">
 <img class="f-logo" src="assets/img/logo-creme-240.webp" alt="Twins Sushi" width="120" height="110" loading="lazy">
 <p class="f-slogan">« Jamais l’un sans l’autre »</p>
-<div class="links"><a href="#carte">La carte</a><a href="#commander">Commander</a><a href="#infos">Infos pratiques</a><a href="#y-aller" data-y-aller>Y aller</a><a href="assets/carte/carte-twins-sushi-smartphone.pdf" target="_blank" rel="noopener">Carte (téléphone)</a><a href="assets/carte/carte-twins-sushi.pdf" target="_blank" rel="noopener">Grande carte (PDF)</a><?= implode('', $social) ?></div>
+<div class="links"><a href="#carte">La carte</a><a href="#commander">Commander</a><a href="#infos">Infos pratiques</a><a href="#y-aller" data-y-aller>Y aller</a><a href="/livraison">Livraison</a><a href="assets/carte/carte-twins-sushi-smartphone.pdf" target="_blank" rel="noopener">Carte (téléphone)</a><a href="assets/carte/carte-twins-sushi.pdf" target="_blank" rel="noopener">Grande carte (PDF)</a><?= implode('', $social) ?></div>
 <p class="f-small"><?= h($S['rue']) ?> · <?= h($S['quartier']) ?> · <?= h($S['ville']) ?> · <a href="<?= h($waOrder) ?>" target="_blank" rel="noopener">WhatsApp <?= h($S['wa_affiche']) ?></a></p>
 <p class="f-small">Prix en dirhams TTC. © <?= date('Y') ?> Twins Sushi</p>
 </div></footer>
@@ -340,5 +338,6 @@ header('Cache-Control: public, max-age=120');
 <div class="mbar"><a class="btn btn-wa" href="<?= h($waOrder) ?>" target="_blank" rel="noopener"><?= $ICON['wa'] ?>Commander</a><button class="cart-btn" type="button" data-open-cart aria-label="Voir ma commande"><?= $ICON['bag'] ?><span class="n cart-count">0</span></button></div>
 <script>window.TWINS={hours:<?= json_encode(array_map(fn($hh) => ['days' => $hh['days'], 'open' => $hh['open'], 'close' => $hh['close']], $S['horaires']), JSON_HEX_TAG) ?>,wa:<?= json_encode($S['wa']) ?>,waShown:<?= json_encode($S['wa_affiche']) ?>,rue:<?= json_encode($S['rue']) ?>,ville:<?= json_encode($S['ville']) ?>};window.TWINS_CARTE=<?= json_encode($js, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;</script>
 <script src="<?= $v('assets/site.js') ?>" defer></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

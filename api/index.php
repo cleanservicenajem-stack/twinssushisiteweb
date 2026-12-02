@@ -14,6 +14,9 @@ switch ($path) {
     case '/index.php':
         require $root . '/index.php';
         return;
+    case '/livraison':
+        require $root . '/livraison.php';
+        return;
     case '/admin':
     case '/admin/index.php':
         require $root . '/admin/index.php';

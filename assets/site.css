@@ -510,3 +510,22 @@ a.trio-c:hover .trio-go { border-color: var(--gold); }
 .zones h3 { font: 700 12px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 22px 0 10px; }
 .zones-liste { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; }
 .zones-liste li { font: 600 13px var(--sans); color: var(--ink2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
+/* Titre principal lu par Google : la ligne « Sushis & cuisine asiatique · Maârif, Casablanca » entre dans le H1, rendu identique (2 déc. 2026) */
+.hero3 h1.h1-kw { margin-top: 0; }
+.h1-kw .kicker { display: block; margin-bottom: 18px; font-style: normal; text-shadow: none; line-height: 1.5; }
+/* Page /livraison (plan référencement, 2 déc. 2026) */
+.page-livraison { padding-top: 34px; }
+.page-livraison h1 { font-size: clamp(40px, 6vw, 72px); margin: 14px 0 18px; font-style: italic; }
+.page-livraison h2 { font: 400 30px var(--serif); margin: 44px 0 12px; }
+.page-livraison p, .page-livraison li { color: var(--ink2); line-height: 1.6; max-width: 760px; }
+.page-livraison .chapo { font-size: 18px; }
+.page-livraison .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 8px; }
+.page-livraison .ctas svg { width: 18px; height: 18px; }
+.page-livraison .zones-liste { margin: 12px 0; }
+.page-livraison .etapes { padding-left: 20px; display: grid; gap: 8px; }
+.page-livraison .hours { max-width: 460px; }
+.page-livraison a { color: var(--gold); }
+.page-livraison .btn-plein { color: #fff; }
+.fil-ariane { font: 600 12.5px var(--sans); color: var(--mute, #8a93a3); } .fil-ariane a { color: var(--ink2); }
+.zones-plus { margin-top: 16px; } .zones-plus a { color: var(--gold); font-weight: 700; }
+.page-sec .bar .nav { margin-left: auto; }
