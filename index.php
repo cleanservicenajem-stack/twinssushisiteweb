@@ -186,6 +186,7 @@ header('Cache-Control: public, max-age=120');
 <title>Twins Sushi · Sushis à Maârif, Casablanca · Livraison et à emporter</title>
 <meta name="description" content="<?= h($desc) ?>">
 <link rel="canonical" href="<?= h($S['url']) ?>/">
+<meta name="google-site-verification" content="k3dIn_w5-ZbPFEZ2_4JvpBJ5-HLNprPgWZf_j9DxkJE">
 <meta name="theme-color" content="#182130">
 <meta name="color-scheme" content="dark light">
 <script>try{var t=localStorage.getItem("twins-theme-v2");if(t==="alt"||t==="main")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
