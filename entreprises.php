@@ -2,6 +2,7 @@
 /* Twins Sushi : page « Box et plateaux sushi pour entreprises et événements » (plan référencement, décembre 2026).
    Contenu : rapports/commercial_page-site-entreprises-evenements_2_decembre_2026.md (agent Commercial B2B).
    Barème dégressif validé par Houssam le 21 nov. 2026 ; délai 1 h, paiement, facture, Sidi Maârouf et Casanearshore : 21 nov. 2026 ; carte (TPE) seulement à la caisse : dit par Houssam le 3 déc. 2026.
+   Formule Bureau (entreprises, dès 10 pers.) : 49 / 46 / 43, composition et prix dits par Houssam le 3 déc. 2026.
    Garde-fou : une ligne du barème ne s'affiche que si son prix « 1 à 4 pers. » est encore le prix de la carte (base). */
 declare(strict_types=1);
 require __DIR__ . '/inc/bootstrap.php';
@@ -118,6 +119,18 @@ header('Cache-Control: public, max-age=120');
 <ol><li><b>1 à 4</b><span>prix de la carte</span></li><li><b>5 à 9</b><span>1er palier</span></li><li><b>10 à 19</b><span>2e palier</span></li><li><b>20 et +</b><span>meilleur prix</span></li></ol>
 <p class="small">Le palier dépend du nombre total de personnes de la commande.</p></div>
 </div></section>
+
+<section class="wrap b2b-sec" id="formule-bureau" aria-labelledby="h-bureau">
+<div class="bureau">
+<div class="bureau-txt"><span class="kicker">Réservée aux entreprises · dès 10 personnes</span>
+<h2 id="h-bureau" class="display">La Formule Bureau</h2>
+<p>2 nems poulet, 2 chicken fingers, riz blanc et une boisson : le déjeuner d’équipe simple et généreux, pour tout le monde.</p>
+<dl class="bureau-prix"><div><dt>10 à 14 pers.</dt><dd>49</dd></div><div><dt>15 à 19 pers.</dt><dd>46</dd></div><div><dt>20 pers. et +</dt><dd>43</dd></div></dl>
+<p class="small">Prix par personne, boisson comprise, en dirhams TTC.</p>
+<div class="ctas"><a class="btn btn-plein" href="<?= h($waB2B) ?>" target="_blank" rel="noopener"><?= $ICON['wa'] ?>Commander la Formule Bureau</a></div></div>
+<div class="bureau-photos" aria-hidden="true"><img src="/assets/menu/nems-poulet.webp" alt="" loading="lazy"><img src="/assets/menu/chicken-fingers.webp" alt="" loading="lazy"><img src="/assets/menu/riz-blanc.webp" alt="" loading="lazy"><p class="bureau-note">Photos des portions de la carte : la formule contient 2 nems et 2 chicken fingers.</p></div>
+</div>
+</section>
 
 <section class="b2b-bande" aria-label="Bateau de sushis"><img src="/assets/beaute/bateau-pres.webp" alt="Bateau de sushis vu de près : makis, california et rolls" width="1640" height="920" loading="lazy"></section>
 
