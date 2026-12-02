@@ -1,7 +1,7 @@
 <?php
 /* Twins Sushi : page « Box et plateaux sushi pour entreprises et événements » (plan référencement, décembre 2026).
    Contenu : rapports/commercial_page-site-entreprises-evenements_2_decembre_2026.md (agent Commercial B2B).
-   Barème dégressif validé par Houssam le 21 nov. 2026 ; délai 1 h, paiement, facture, Sidi Maârouf et Casanearshore : 21 nov. 2026.
+   Barème dégressif validé par Houssam le 21 nov. 2026 ; délai 1 h, paiement, facture, Sidi Maârouf et Casanearshore : 21 nov. 2026 ; carte (TPE) seulement à la caisse : dit par Houssam le 3 déc. 2026.
    Garde-fou : une ligne du barème ne s'affiche que si son prix « 1 à 4 pers. » est encore le prix de la carte (base). */
 declare(strict_types=1);
 require __DIR__ . '/inc/bootstrap.php';
@@ -156,7 +156,7 @@ header('Cache-Control: public, max-age=120');
 <div class="cond"><b>1 h</b><p>Commandez au moins 1 h avant l’heure de livraison souhaitée.</p></div>
 <div class="cond"><b>7j/7</b><p>Livraison pendant nos heures d’ouverture : <?= h($horTxt) ?>.</p></div>
 <div class="cond"><b>Vos bureaux</b><p>Partout dans nos <?= count($zones) ?> quartiers, y compris Sidi Maârouf et Casanearshore. <a href="/livraison">Voir la liste</a></p></div>
-<div class="cond"><b>Paiement</b><p>Chèque, virement, espèces ou carte. Facture sur demande.</p></div>
+<div class="cond"><b>Paiement</b><p>Chèque, virement ou espèces. Carte bancaire uniquement sur place, à la cuisine. Facture sur demande.</p></div>
 <div class="cond"><b>Événements</b><p>Mariages, réceptions : demandez-nous un devis sur WhatsApp.</p></div>
 </div>
 </section>
