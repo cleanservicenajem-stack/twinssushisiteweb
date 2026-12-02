@@ -337,7 +337,7 @@ header('Cache-Control: public, max-age=120');
 </div></footer>
 
 <div class="mbar"><a class="btn btn-wa" href="<?= h($waOrder) ?>" target="_blank" rel="noopener"><?= $ICON['wa'] ?>Commander</a><button class="cart-btn" type="button" data-open-cart aria-label="Voir ma commande"><?= $ICON['bag'] ?><span class="n cart-count">0</span></button></div>
-<script>window.TWINS={hours:<?= json_encode(array_map(fn($hh) => ['days' => $hh['days'], 'open' => $hh['open'], 'close' => $hh['close']], $S['horaires']), JSON_HEX_TAG) ?>,wa:<?= json_encode($S['wa']) ?>,waShown:<?= json_encode($S['wa_affiche']) ?>,rue:<?= json_encode($S['rue']) ?>,ville:<?= json_encode($S['ville']) ?>};window.TWINS_CARTE=<?= json_encode($js, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;</script>
+<script>window.TWINS={hours:<?= json_encode(array_map(fn($hh) => ['days' => $hh['days'], 'open' => $hh['open'], 'close' => $hh['close']], $S['horaires']), JSON_HEX_TAG) ?>,wa:<?= json_encode($S['wa']) ?>,waShown:<?= json_encode($S['wa_affiche']) ?>,rue:<?= json_encode($S['rue']) ?>,ville:<?= json_encode($S['ville']) ?>,sbu:<?= json_encode(sb_url()) ?>,sbk:<?= json_encode(sb_key()) ?>};window.TWINS_CARTE=<?= json_encode($js, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;</script>
 <script src="<?= $v('assets/site.js') ?>" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>

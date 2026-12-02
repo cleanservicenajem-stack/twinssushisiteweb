@@ -353,6 +353,17 @@
     if (f) { e.preventDefault(); famille(f.getAttribute("data-famille")); return; }
     if (e.target.closest && e.target.closest("[data-fam-reset]")) { toutVoir(); return; }
   });
+  /* Compteur de clics maison (accord de Houssam du 2 déc. 2026) : un total par jour, aucune donnée personnelle.
+     « commande » = « Envoyer sur WhatsApp » du panier avec au moins un plat ; « whatsapp » = tout autre lien WhatsApp. */
+  function compter(t) {
+    var W = window.TWINS || {}; if (!W.sbu || !W.sbk || !window.fetch) return;
+    try { fetch(W.sbu + "/rest/v1/rpc/compter_clic", { method: "POST", keepalive: true, headers: { apikey: W.sbk, "Content-Type": "application/json" }, body: JSON.stringify({ t: t }) }).catch(function () {}); } catch (e) {}
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+    if (a.id === "send") { if (a.getAttribute("aria-disabled") !== "true") compter("commande"); return; }
+    if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(a.href)) compter("whatsapp");
+  }, true);
   /* « Y aller » : affiche le plan tout de suite en arrivant sur l'adresse */
   document.addEventListener("click", function (e) {
     if (!(e.target.closest && e.target.closest("[data-y-aller]"))) return;
